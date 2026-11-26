@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="A simple, beautiful weather forecast for your city.">
+    <title>Weather — your daily forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Weather home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="6" fill="currentColor"/>
+              <path d="M16 2.5v3M16 26.5v3M29.5 16h-3M5.5 16h-3m23.045-9.545-2.121 2.121M8.576 23.424l-2.121 2.121m19.09 0-2.121-2.121M8.576 8.576 6.455 6.455" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>weather<span class="brand-dot">.</span></span>
+        </a>
+        <p class="topbar-note"><span class="live-dot" aria-hidden="true"></span> Your little window to the sky</p>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A LITTLE FORECAST, A LOT OF CLARITY</p>
+        <h1 id="page-title">Weather, wherever you are.</h1>
+        <p class="intro-copy">A fresh look at what’s happening outside.</p>
+      </section>
+
+      <form class="search-form" id="search-form">
+        <label class="sr-only" for="city">Search for a city</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/>
+          <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          id="city"
+          name="city"
+          placeholder="Search a city..."
+          required
+          autocomplete="address-level2"
+          aria-describedby="search-hint"
+        >
+        <span class="search-divider" aria-hidden="true"></span>
+        <span class="unit-label" aria-hidden="true">°C</span>
+        <button type="submit" id="submit">
+          <span>Get weather</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M4.5 10h11m-4.5-4.5 4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+      <p class="search-hint" id="search-hint">Try a city like Copenhagen, Tokyo, or New York</p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <section class="weather-layout" id="result" hidden aria-live="polite">
+        <article class="current-card">
+          <div class="current-card-glow" aria-hidden="true"></div>
+          <div class="current-topline">
+            <div>
+              <p class="card-kicker">CURRENT WEATHER</p>
+              <h2 id="place"></h2>
+              <p class="current-date" id="current-date"></p>
+            </div>
+            <span class="live-label"><span class="live-dot" aria-hidden="true"></span> LIVE</span>
+          </div>
+          <div class="current-weather">
+            <div class="temperature-block">
+              <p class="temperature" id="temp"></p>
+              <p class="feels-like" id="feels-like"></p>
+              <p class="description" id="description"></p>
+            </div>
+            <div class="weather-art" id="weather-art" aria-hidden="true"></div>
+          </div>
+          <div class="card-footer">
+            <span id="today-high-low"></span>
+            <span class="footer-divider" aria-hidden="true"></span>
+            <span id="sun-times"></span>
+          </div>
+        </article>
+
+        <aside class="details-card" aria-labelledby="details-title">
+          <div class="section-heading">
+            <div>
+              <p class="card-kicker">AT A GLANCE</p>
+              <h2 id="details-title">The details</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">✳</span>
+          </div>
+          <ul class="details-list" id="details"></ul>
+        </aside>
+
+        <section class="forecast-card" aria-labelledby="forecast-title">
+          <div class="section-heading forecast-heading">
+            <div>
+              <p class="card-kicker">PLAN AHEAD</p>
+              <h2 id="forecast-title">Next 5 days</h2>
+            </div>
+            <span class="forecast-note">A little look ahead</span>
+          </div>
+          <div class="forecast-list" id="forecast"></div>
+        </section>
+      </section>
+
+      <section class="empty-state" id="empty-state" aria-label="Search for a forecast">
+        <div class="empty-art" aria-hidden="true">
+          <span class="empty-sun"></span>
+          <span class="empty-cloud empty-cloud-back"></span>
+          <span class="empty-cloud empty-cloud-front"></span>
+        </div>
+        <p class="empty-title">Somewhere, the sun is shining.</p>
+        <p class="empty-copy">Find out what it’s up to in your part of the world.</p>
+      </section>
+
+      <footer class="page-footer">
+        <span>Made for curious skies</span>
+        <span class="footer-sparkle" aria-hidden="true">✳</span>
+        <span>Weather data by Open-Meteo</span>
+      </footer>
+    </main>
+  </body>
+</html>
