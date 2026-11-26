@@ -51,7 +51,7 @@ function formatTemperature(value) {
 function formatForecastDay(date, index) {
   if (index === 0) return "Today";
   return new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(
-    new Date(`${date}T12:00:00`),
+    new Date(`${date}T12:00:00`)
   );
 }
 
@@ -60,7 +60,7 @@ function formatLocationDateTime(dateTime, options) {
   const [year, month, day] = date.split("-").map(Number);
   const [hours, minutes] = time.split(":").map(Number);
   return new Intl.DateTimeFormat(undefined, options).format(
-    new Date(year, month - 1, day, hours, minutes),
+    new Date(year, month - 1, day, hours, minutes)
   );
 }
 
@@ -125,7 +125,7 @@ function renderDetails(current) {
       valueEl.textContent = value;
       item.append(labelEl, valueEl);
       return item;
-    }),
+    })
   );
 }
 
@@ -137,7 +137,7 @@ function renderForecast(daily) {
     day.className = "forecast-day";
     day.setAttribute(
       "aria-label",
-      `${formatForecastDay(date, index)}: ${description}, high ${formatTemperature(daily.temperature_2m_max[index])}, low ${formatTemperature(daily.temperature_2m_min[index])}`,
+      `${formatForecastDay(date, index)}: ${description}, high ${formatTemperature(daily.temperature_2m_max[index])}, low ${formatTemperature(daily.temperature_2m_min[index])}`
     );
 
     const dayName = document.createElement("span");
@@ -168,9 +168,12 @@ function renderForecast(daily) {
 function renderWeather({ location, forecast }) {
   const current = forecast.current;
   const daily = forecast.daily;
-  const [description, icon] = getWeather(current.weather_code, current.is_day === 1);
+  const [description, icon] = getWeather(
+    current.weather_code,
+    current.is_day === 1
+  );
   const placeParts = [location.name, location.admin1, location.country].filter(
-    (part, index, parts) => part && parts.indexOf(part) === index,
+    (part, index, parts) => part && parts.indexOf(part) === index
   );
 
   document.querySelector("#place").textContent = placeParts.join(", ");
@@ -180,10 +183,10 @@ function renderWeather({ location, forecast }) {
       weekday: "long",
       month: "long",
       day: "numeric",
-    },
+    }
   );
   document.querySelector("#temp").textContent = formatTemperature(
-    current.temperature_2m,
+    current.temperature_2m
   );
   document.querySelector("#feels-like").textContent =
     `Feels like ${formatTemperature(current.apparent_temperature)}`;
@@ -252,3 +255,5 @@ try {
 } catch (error) {
   console.warn("Could not restore the last searched city.", error);
 }
+
+// Service worker registration
